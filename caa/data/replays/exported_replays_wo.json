@@ -1,0 +1,77 @@
+{
+  "dataset_name": "caa_exported_replays_wo",
+  "version": "1",
+  "description": "Translated Wolof replay fixtures derived from real English Telegram chat exports. These are not live Wolof Telegram captures.",
+  "scenarios": [
+    {
+      "id": "telegram_refund_happy_path_wo",
+      "source": "translated_from:caa_exported_replays_en:telegram_refund_happy_path_en",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Salaam"
+        },
+        {
+          "role": "user",
+          "text": "Damaa bëgg remboursement"
+        },
+        {
+          "role": "user",
+          "text": "TXN2001"
+        }
+      ],
+      "expectations": {
+        "v2_wo": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "menu.top_level",
+            "prompt.collect_transaction_id.refund",
+            "success.refund_submitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "telegram_pin_recovery_with_repair_wo",
+      "source": "translated_from:caa_exported_replays_en:telegram_pin_recovery_with_repair_en",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Salaam"
+        },
+        {
+          "role": "user",
+          "text": "Dama fatte sama PIN"
+        },
+        {
+          "role": "user",
+          "text": "CUST101"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        }
+      ],
+      "expectations": {
+        "v2_wo": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "refused",
+            "completed"
+          ],
+          "response_keys": [
+            "menu.top_level",
+            "prompt.collect_customer_id.pin_recovery",
+            "error.customer_not_found",
+            "success.pin_reset_started"
+          ]
+        }
+      }
+    }
+  ]
+}

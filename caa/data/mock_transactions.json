@@ -1,0 +1,16 @@
+[
+  {
+    "transaction_id": "TXN2001",
+    "customer_id": "CUST1001",
+    "amount": 25000,
+    "currency": "XOF",
+    "refundable": true
+  },
+  {
+    "transaction_id": "TXN2002",
+    "customer_id": "CUST1002",
+    "amount": 18000,
+    "currency": "XOF",
+    "refundable": false
+  }
+]

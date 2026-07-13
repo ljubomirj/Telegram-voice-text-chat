@@ -1,0 +1,14 @@
+[
+  {
+    "vault_id": "VAULT3001",
+    "customer_id": "CUST1001",
+    "locked": true,
+    "unlock_allowed": true
+  },
+  {
+    "vault_id": "VAULT3002",
+    "customer_id": "CUST1002",
+    "locked": true,
+    "unlock_allowed": false
+  }
+]

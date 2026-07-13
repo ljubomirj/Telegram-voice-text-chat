@@ -1,0 +1,14 @@
+[
+  {
+    "question": "How do I add money to my account?",
+    "answer": "You can add money through supported cash-in agents or linked channels in the app."
+  },
+  {
+    "question": "What is a savings vault?",
+    "answer": "A savings vault is a savings balance that can be locked and later unlocked subject to product rules."
+  },
+  {
+    "question": "How long does a refund take?",
+    "answer": "Refund timing depends on eligibility checks and operational processing. In this prototype, eligible refunds are submitted immediately."
+  }
+]

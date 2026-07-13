@@ -1,0 +1,208 @@
+{
+  "dataset_name": "caa_engine_replays_en",
+  "version": "1",
+  "description": "Deterministic replay fixtures derived from validated support-chat interaction patterns. Used to compare the frozen v1 engine and the evolving v2 engine on the same turn sequences.",
+  "scenarios": [
+    {
+      "id": "pin_recovery_happy_path",
+      "source": "manual_repl_and_telegram_pin_recovery",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I forgot my pin"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        }
+      ],
+      "expectations": {
+        "v1": {
+          "statuses": [
+            "in_progress",
+            "completed"
+          ],
+          "message_contains": [
+            [
+              "customer ID"
+            ],
+            [
+              "mock backend",
+              "PIN reset started"
+            ]
+          ]
+        },
+        "v2_en": {
+          "statuses": [
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.pin_recovery",
+            "success.pin_reset_started"
+          ]
+        }
+      }
+    },
+    {
+      "id": "completed_pin_returns_to_menu",
+      "source": "manual_repl_follow_up_menu_recovery",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I forgot my pin"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        },
+        {
+          "role": "user",
+          "text": "what else can I do"
+        }
+      ],
+      "expectations": {
+        "v1": {
+          "statuses": [
+            "in_progress",
+            "completed",
+            "in_progress"
+          ],
+          "message_contains": [
+            [
+              "customer ID"
+            ],
+            [
+              "PIN reset started"
+            ],
+            [
+              "I can help with"
+            ]
+          ]
+        },
+        "v2_en": {
+          "statuses": [
+            "in_progress",
+            "completed",
+            "in_progress"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.pin_recovery",
+            "success.pin_reset_started",
+            "menu.top_level"
+          ]
+        }
+      }
+    },
+    {
+      "id": "refund_garbled_transaction_id",
+      "source": "manual_repl_repair_path_for_wrong_identifier",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I want a refund"
+        },
+        {
+          "role": "user",
+          "text": "TXN2001TXN2001TXN2001TXN2001"
+        }
+      ],
+      "expectations": {
+        "v1": {
+          "statuses": [
+            "in_progress",
+            "in_progress"
+          ],
+          "message_contains": [
+            [
+              "transaction ID"
+            ],
+            [
+              "transaction ID"
+            ]
+          ]
+        },
+        "v2_en": {
+          "statuses": [
+            "in_progress",
+            "in_progress"
+          ],
+          "response_keys": [
+            "prompt.collect_transaction_id.refund",
+            "confirm.suspicious_identifier"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vault_confirmation_after_interruption",
+      "source": "manual_repl_interrupted_multi_frame_fill",
+      "turns": [
+        {
+          "role": "user",
+          "text": "unlock my vault please"
+        },
+        {
+          "role": "user",
+          "text": "VAULT3001"
+        },
+        {
+          "role": "user",
+          "text": "I need a refund for TXN2001"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        },
+        {
+          "role": "user",
+          "text": "yes"
+        }
+      ],
+      "expectations": {
+        "v1": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "completed",
+            "completed",
+            "completed"
+          ],
+          "message_contains": [
+            [
+              "customer ID"
+            ],
+            [
+              "customer ID"
+            ],
+            [
+              "Refund request submitted"
+            ],
+            [
+              "Refund request submitted"
+            ],
+            [
+              "Refund request submitted"
+            ]
+          ]
+        },
+        "v2_en": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "in_progress",
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.savings_vault",
+            "error.wrong_slot_type.customer_id",
+            "error.wrong_slot_type.customer_id",
+            "confirm.interrupted_frame_fill",
+            "success.vault_unlocked"
+          ]
+        }
+      }
+    }
+  ]
+}

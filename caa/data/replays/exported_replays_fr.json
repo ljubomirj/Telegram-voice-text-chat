@@ -1,0 +1,77 @@
+{
+  "dataset_name": "caa_exported_replays_fr",
+  "version": "1",
+  "description": "Translated French replay fixtures derived from real English Telegram chat exports. These are not live French Telegram captures.",
+  "scenarios": [
+    {
+      "id": "telegram_refund_happy_path_fr",
+      "source": "translated_from:caa_exported_replays_en:telegram_refund_happy_path_en",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Bonjour"
+        },
+        {
+          "role": "user",
+          "text": "Je veux un remboursement"
+        },
+        {
+          "role": "user",
+          "text": "TXN2001"
+        }
+      ],
+      "expectations": {
+        "v2_fr": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "menu.top_level",
+            "prompt.collect_transaction_id.refund",
+            "success.refund_submitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "telegram_pin_recovery_with_repair_fr",
+      "source": "translated_from:caa_exported_replays_en:telegram_pin_recovery_with_repair_en",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Bonjour"
+        },
+        {
+          "role": "user",
+          "text": "J'ai oublie mon code PIN"
+        },
+        {
+          "role": "user",
+          "text": "CUST101"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        }
+      ],
+      "expectations": {
+        "v2_fr": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "refused",
+            "completed"
+          ],
+          "response_keys": [
+            "menu.top_level",
+            "prompt.collect_customer_id.pin_recovery",
+            "error.customer_not_found",
+            "success.pin_reset_started"
+          ]
+        }
+      }
+    }
+  ]
+}

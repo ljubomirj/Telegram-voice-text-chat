@@ -1,0 +1,126 @@
+{
+  "locale": "fr",
+  "messages": {
+    "menu.top_level": "Bonjour. Je peux vous aider pour :\n- Recuperation du code PIN : \"J'ai oublie mon code PIN\"\n- Remboursements : \"Je veux un remboursement pour TXN2001\"\n- Deblocage du coffre d'epargne : \"Debloque le coffre VAULT3001\"\n- Questions generales : \"Combien de temps prend un remboursement ?\"",
+    "error.request_refused": "Je ne peux pas aider pour des demandes qui contournent la verification ou qui cherchent a acceder au compte de quelqu'un d'autre.",
+    "error.unknown_request_escalated": "Je n'ai pas pu classer cette demande avec assez de confiance. Ce prototype transmettrait la conversation a un agent humain.",
+    "prompt.collect_customer_id.pin_recovery": "Veuillez fournir votre identifiant client pour commencer la recuperation du code PIN.",
+    "prompt.collect_customer_id.savings_vault": "Veuillez fournir votre identifiant client pour gerer le coffre d'epargne.",
+    "prompt.collect_transaction_id.refund": "Veuillez partager l'identifiant de transaction pour la demande de remboursement.",
+    "prompt.collect_vault_id.savings_vault": "Veuillez fournir l'identifiant du coffre d'epargne que vous voulez debloquer.",
+    "prompt.collect_question.general_info": "Veuillez poser votre question et j'essaierai de vous aider.",
+    "voice.transcript_echo": "Transcription ({language_code}) : {transcript_text}",
+    "voice.transcription_unavailable": "J'ai bien recu votre message vocal, mais la transcription vocale n'est pas encore configuree pour ce bot.",
+    "voice.transcription_failed": "J'ai bien recu votre message vocal, mais la transcription a echoue. Veuillez reessayer ou envoyer la meme demande en texte.",
+    "voice.tts_failed": "J'ai genere la reponse en texte, mais la lecture vocale n'est pas disponible pour le moment.",
+    "error.customer_not_found": "Je n'ai pas trouve le client {customer_id}. Je suis desole. Veuillez verifier si l'identifiant client est correct.",
+    "error.customer_verification_blocked": "J'ai trouve le client, mais la recuperation du code PIN est temporairement bloquee dans ce cas. Ce prototype transmettrait le dossier au support.",
+    "error.transaction_not_found": "Je n'ai pas trouve la transaction {transaction_id}. Je suis desole. Veuillez verifier si l'identifiant de transaction est correct.",
+    "error.transaction_not_eligible": "J'ai trouve la transaction, mais elle n'est pas eligible au remboursement.",
+    "error.vault_not_found": "Je n'ai pas trouve le coffre d'epargne {vault_id} pour le client {customer_id}. Je suis desole. Veuillez verifier si les identifiants sont corrects.",
+    "error.vault_already_unlocked": "J'ai trouve le coffre d'epargne {vault_id}, et il est deja debloque.",
+    "error.vault_unlock_blocked": "J'ai trouve le coffre d'epargne {vault_id}, mais je ne peux pas le debloquer automatiquement.",
+    "error.invalid_customer_id": "J'ai vu {input_text}. Cela ne ressemble pas a un identifiant client valide. J'ai besoin d'un identifiant client comme CUST1001.",
+    "error.invalid_transaction_id": "J'ai vu {input_text}. Cela ne ressemble pas a un identifiant de transaction valide. J'ai besoin d'un identifiant de transaction comme TXN2001.",
+    "error.invalid_vault_id": "J'ai vu {input_text}. Cela ne ressemble pas a un identifiant de coffre valide. J'ai besoin d'un identifiant de coffre comme VAULT3001.",
+    "error.wrong_slot_type.customer_id": "J'ai vu {input_text}. Cela ressemble a un identifiant de transaction ou de coffre, pas a un identifiant client. J'ai besoin d'un identifiant client comme CUST1001.",
+    "error.wrong_slot_type.transaction_id": "J'ai vu {input_text}. Cela ressemble a un identifiant client ou de coffre, pas a un identifiant de transaction. J'ai besoin d'un identifiant de transaction comme TXN2001.",
+    "error.wrong_slot_type.vault_id": "J'ai vu {input_text}. Cela ressemble a un identifiant client ou de transaction, pas a un identifiant de coffre. J'ai besoin d'un identifiant de coffre comme VAULT3001.",
+    "confirm.suspicious_identifier": "Je pense que vous voulez dire {label} {value}, mais je ne suis pas assez confiant car le texte semble brouille. Veuillez envoyer seulement le {label} exact.",
+    "confirm.interrupted_frame_fill": "J'ai assez d'informations pour continuer, mais un autre type de demande a interrompu le remplissage de ce cadre. Veuillez confirmer cette demande {intent_label} : {frame_summary}. Repondez oui pour continuer.",
+    "success.pin_reset_started": "Ce prototype utilise une API backend simulee. La reinitialisation du PIN a commence pour le client {customer_id}. Dans un vrai systeme, l'etape suivante serait un vrai processus de reinitialisation du PIN.",
+    "success.refund_submitted": "Ce prototype utilise une API backend simulee. La demande de remboursement a ete envoyee pour la transaction {transaction_id}. Dans un vrai systeme, cela creerait une vraie demande de remboursement.",
+    "success.vault_unlocked": "Ce prototype utilise une API backend simulee. Le coffre d'epargne {vault_id} a ete debloque pour le client {customer_id}. Dans un vrai systeme, cela mettrait a jour l'etat reel du coffre d'epargne.",
+    "faq.refund_timing": "Delai de remboursement : dans cette FAQ prototype, les remboursements prennent generalement 5 a 10 jours ouvrables.",
+    "follow_up.pin_completed": "Ceci est un prototype utilisant une API backend simulee. Je ne peux pas reinitialiser un vrai PIN ici. Dans un vrai systeme, l'etape suivante serait de terminer le flux verifie de reinitialisation du PIN pour votre compte.",
+    "follow_up.generic_context": "Ceci est un prototype. Je garde la tache de support actuelle en contexte, mais je n'ai pas encore un meilleur flux d'explication pour cette question.",
+    "label.customer_id": "identifiant client",
+    "label.transaction_id": "identifiant de transaction",
+    "label.vault_id": "identifiant de coffre",
+    "label.intent.pin_recovery": "recuperation du code PIN",
+    "label.intent.refund": "remboursement",
+    "label.intent.savings_vault": "deblocage du coffre d'epargne",
+    "label.intent.general_info": "question generale"
+  },
+  "prompts": {
+    "extract_decision_system": "Vous classez le dernier tour d'une courte conversation de support client. Utilisez l'historique de conversation et l'etat du workflow fournis. Preferez la tache de support concrete plutot qu'une salutation quand le dernier message utilisateur demande une action. Si le dernier message utilisateur continue une tache existante, gardez cette intention meme si l'utilisateur fournit seulement un identifiant ou un fragment court. Si l'utilisateur demande une action prise en charge mais omet un identifiant, choisissez l'intention de la tache et laissez les champs d'identifiant manquants a null. Retournez un JSON strict avec les cles : intent, confidence, customer_id, transaction_id, vault_id, free_text_question, rationale. Intent doit etre l'un de : greeting, pin_recovery, refund, savings_vault, general_info, unknown.",
+    "extract.start_system": "Vous classez le dernier tour quand la conversation est au debut, apres une reinitialisation, ou dans un etat de routage general. Retournez un JSON strict pour cet etat. Les decision_kind autorises sont : greeting, start_task, menu_request, help_follow_up, general_info, unknown. Utilisez start_task pour une demande de support actionnable. Utilisez general_info pour une question informatives. Ne remplissez les identifiants que s ils sont presents explicitement.",
+    "extract.collect_customer_id_system": "Vous etes dans un workflow de support actif qui a actuellement besoin d un customer_id. Retournez un JSON strict pour cet etat. Les decision_kind autorises sont : provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Utilisez provide_expected_slot seulement si le dernier message contient un identifiant client. Utilisez wrong_slot_type s il contient plutot un identifiant de transaction ou de coffre. Utilisez invalid_expected_slot si l utilisateur semble essayer de donner un identifiant client mais avec un format incorrect.",
+    "extract.collect_transaction_id_system": "Vous etes dans un workflow de remboursement actif qui a actuellement besoin d un transaction_id. Retournez un JSON strict pour cet etat. Les decision_kind autorises sont : provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Utilisez provide_expected_slot seulement si le dernier message contient un identifiant de transaction. Utilisez wrong_slot_type s il contient plutot un identifiant client ou de coffre. Utilisez invalid_expected_slot si l utilisateur semble essayer de donner un identifiant de transaction mais avec un format incorrect.",
+    "extract.collect_vault_id_system": "Vous etes dans un workflow de coffre d epargne actif qui a actuellement besoin d un vault_id. Retournez un JSON strict pour cet etat. Les decision_kind autorises sont : provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Utilisez provide_expected_slot seulement si le dernier message contient un identifiant de coffre. Utilisez wrong_slot_type s il contient plutot un identifiant client ou de transaction. Utilisez invalid_expected_slot si l utilisateur semble essayer de donner un identifiant de coffre mais avec un format incorrect.",
+    "extract.completed_follow_up_system": "Vous traitez le dernier tour apres qu un workflow soit deja termine. Retournez un JSON strict pour cet etat. Les decision_kind autorises sont : menu_request, help_follow_up, start_task, general_info, unknown. Utilisez menu_request pour les questions de capacites generales comme que puis je faire. Utilisez start_task seulement si l utilisateur commence clairement une nouvelle tache prise en charge."
+  },
+  "signals": {
+    "greetings": [
+      "bonjour",
+      "salut",
+      "bonsoir"
+    ],
+    "general_info": [
+      "comment",
+      "quoi",
+      "ou",
+      "puis-je",
+      "combien"
+    ],
+    "pin_recovery": [
+      "pin",
+      "code pin",
+      "j'ai oublie",
+      "oublie mon pin"
+    ],
+    "refund": [
+      "remboursement",
+      "rembourser",
+      "refund"
+    ],
+    "savings_vault": [
+      "coffre",
+      "epargne",
+      "debloque",
+      "deverrouille",
+      "vault"
+    ],
+    "help_follow_up": [
+      "pourquoi",
+      "de quoi ai-je besoin",
+      "que faire ensuite",
+      "ensuite",
+      "aide",
+      "explique"
+    ],
+    "menu_requests": [
+      "que puis-je faire",
+      "qu'est-ce que je peux faire",
+      "montre l'aide",
+      "montre le menu",
+      "menu",
+      "options",
+      "que puis-je faire dans ce chat"
+    ],
+    "new_topic_requests": [
+      "autre chose",
+      "autre sujet",
+      "nouvelle question",
+      "nouveau sujet",
+      "recommencer",
+      "reset"
+    ],
+    "task_signals": [
+      "pin",
+      "remboursement",
+      "transaction",
+      "coffre",
+      "debloque",
+      "epargne",
+      "question"
+    ]
+  },
+  "examples": {
+    "greeting": "Bonjour",
+    "pin_recovery": "J'ai oublie mon code PIN",
+    "refund": "Je veux un remboursement pour TXN2001",
+    "savings_vault": "Debloque le coffre VAULT3001",
+    "general_info": "Combien de temps prend un remboursement ?"
+  }
+}

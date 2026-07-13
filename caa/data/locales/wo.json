@@ -1,0 +1,121 @@
+{
+  "locale": "wo",
+  "messages": {
+    "menu.top_level": "Salaam. Man naa la dimbali ci :\n- Jubbanti PIN : \"Dama fatte sama PIN\"\n- Remboursement : \"Damaa bëgg remboursement bu TXN2001\"\n- Ubbi coffre d'epargne : \"Ubbi coffre VAULT3001\"\n- Laaj yu gineral : \"Refund dafay jël fan yu bari ?\"",
+    "error.request_refused": "Manuma dimbali ci njariñ yu jàll verification walla ci jéema am konto keneen.",
+    "error.unknown_request_escalated": "Manuma xam request bii ak kóllëre bu doy. Prototype bii dafay jox waxtaan bi jëfandikukat support bu nit.",
+    "prompt.collect_customer_id.pin_recovery": "Jox ma sa customer ID ngir ma tambali jubbanti PIN bi.",
+    "prompt.collect_customer_id.savings_vault": "Jox ma sa customer ID ngir ma saytu coffre d'epargne bi.",
+    "prompt.collect_transaction_id.refund": "Jox ma transaction ID ngir demande remboursement bi.",
+    "prompt.collect_vault_id.savings_vault": "Jox ma vault ID bi nga bëgg ubbi.",
+    "prompt.collect_question.general_info": "Laajal sa laaj te dinaa jéema la dimbali.",
+    "voice.transcript_echo": "Mbind mi ñu génne ({language_code}) : {transcript_text}",
+    "voice.transcription_unavailable": "Jot naa sa voice note, waaye transcription bu wax ba tekst amul solo fii ci bot bii.",
+    "voice.transcription_failed": "Jot naa sa voice note, waaye transcription antuwul. Jéemaatal walla nga bind benn reqeest bi ci tekst.",
+    "voice.tts_failed": "Text bi am na, waaye wax-génne bi manula dox léegi.",
+    "error.customer_not_found": "Gisuma customer {customer_id}. Baal ma. Xoolal ndax customer ID bi jub na.",
+    "error.customer_verification_blocked": "Gis naa customer bi, waaye jubbanti PIN bi dafa taxaw fii. Prototype bii dafay jox ko support.",
+    "error.transaction_not_found": "Gisuma transaction {transaction_id}. Baal ma. Xoolal ndax transaction ID bi jub na.",
+    "error.transaction_not_eligible": "Gis naa transaction bi, waaye maneesuko remboursement.",
+    "error.vault_not_found": "Gisuma coffre d'epargne {vault_id} bu customer {customer_id}. Baal ma. Xoolal ndax ID yi jub nañu.",
+    "error.vault_already_unlocked": "Gis naa coffre d'epargne {vault_id}, te ubbiku na ba noppi.",
+    "error.vault_unlock_blocked": "Gis naa coffre d'epargne {vault_id}, waaye manuma ko ubbi otomatikman.",
+    "error.invalid_customer_id": "Gis naa {input_text}. Loolu melul customer ID bu baax. Soxla naa customer ID lu mel ni CUST1001.",
+    "error.invalid_transaction_id": "Gis naa {input_text}. Loolu melul transaction ID bu baax. Soxla naa transaction ID lu mel ni TXN2001.",
+    "error.invalid_vault_id": "Gis naa {input_text}. Loolu melul vault ID bu baax. Soxla naa vault ID lu mel ni VAULT3001.",
+    "error.wrong_slot_type.customer_id": "Gis naa {input_text}. Loolu mel na transaction walla vault ID, du customer ID. Soxla naa customer ID lu mel ni CUST1001.",
+    "error.wrong_slot_type.transaction_id": "Gis naa {input_text}. Loolu mel na customer walla vault ID, du transaction ID. Soxla naa transaction ID lu mel ni TXN2001.",
+    "error.wrong_slot_type.vault_id": "Gis naa {input_text}. Loolu mel na customer walla transaction ID, du vault ID. Soxla naa vault ID lu mel ni VAULT3001.",
+    "confirm.suspicious_identifier": "Dama foog ne nga bëgg a wax {label} {value}, waaye amuma kóllëre bu doy ndax mbind mi dafa leerul. Joxal rekk {label} bi ci yoon wu leer.",
+    "confirm.interrupted_frame_fill": "Am naa xibaar yu doy ngir dem ci kanam, waaye beneen request dafa dagg ni frame bii feesewoon. Fexeel confirm request {intent_label} bii: {frame_summary}. Tontul waaw ngir dem ci kanam.",
+    "success.pin_reset_started": "Prototype bii dafay jëfandikoo mock backend. Jubbanti PIN tambali na ngir customer {customer_id}. Ci system bu dëgg, etap bu ci topp mooy jubbanti PIN bi ci yoon wu dëgg.",
+    "success.refund_submitted": "Prototype bii dafay jëfandikoo mock backend. Demande remboursement bi yónnee nañu ko ngir transaction {transaction_id}. Ci system bu dëgg, loolu dina sos demande remboursement bu dëgg.",
+    "success.vault_unlocked": "Prototype bii dafay jëfandikoo mock backend. Coffre d'epargne {vault_id} ubbiku na ngir customer {customer_id}. Ci system bu dëgg, loolu dina soppi state bu dëgg bu coffre bi.",
+    "faq.refund_timing": "Waxtu remboursement : ci FAQ bii, remboursement dafay jël 5 ba 10 fan yu liggey.",
+    "follow_up.pin_completed": "Lii mooy prototype buy jëfandikoo mock backend. Manuma jubbanti PIN bu dëgg fii. Ci system bu dëgg, etap bu ci topp mooy mottali yoon wi ci jubbanti PIN bi bu ñu verify.",
+    "follow_up.generic_context": "Lii mooy prototype. Damaa bëy context bu task bii, waaye amagul fi yeneen tontu yu gën a baax ngir laaj bii.",
+    "label.customer_id": "customer ID",
+    "label.transaction_id": "transaction ID",
+    "label.vault_id": "vault ID",
+    "label.intent.pin_recovery": "jubbanti PIN",
+    "label.intent.refund": "remboursement",
+    "label.intent.savings_vault": "ubbi coffre d'epargne",
+    "label.intent.general_info": "laaj gineral"
+  },
+  "prompts": {
+    "extract_decision_system": "Yow nga di classer turn bu mujj ci benn waxtaan support bu gatt. Jëfandikool history bi ak workflow state bi ñu jox. Soo gis ne mujj user message bi dafay laaj jëf, tànnal task bi gëna leer, du greeting. Soo gis ne message bi dafay yokk task bu am ba noppi, bul soppi intent bi ndax mu joxe rekk ID walla mbir mu gatt. Soo gis ne user bi laaj na action bu ñu mana doxal waaye amul ID, tànnal task intent bi te bàyyi ID yi mujj a amee null. Delloo JSON bu leer ak yii keys: intent, confidence, customer_id, transaction_id, vault_id, free_text_question, rationale. Intent war naa bokk ci: greeting, pin_recovery, refund, savings_vault, general_info, unknown.",
+    "extract.start_system": "Yow nga di classer turn bi bu waxtaan bi tambalee walla gannaaw reset walla ci etat general. Delloo JSON bu leer ngir etat bii. decision_kind yi ñu may mooy: greeting, start_task, menu_request, help_follow_up, general_info, unknown. Jëfandikoo start_task bu user bi laaj jëf bu ñu man a doxal. Jëfandikoo general_info bu laaj rekk la. Bul feesal ID yi suñu feeñul ci yoon wu leer.",
+    "extract.collect_customer_id_system": "Yow nga nekk ci benn workflow support bu doy te leegi customer_id la soxla. Delloo JSON bu leer ngir etat bii. decision_kind yi ñu may mooy: provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Jëfandikoo provide_expected_slot su message bi amee customer ID. Jëfandikoo wrong_slot_type su amee transaction ID walla vault ID. Jëfandikoo invalid_expected_slot su mel ne user bi dafay joxe customer ID waaye format bi baaxul.",
+    "extract.collect_transaction_id_system": "Yow nga nekk ci benn workflow remboursement bu doy te leegi transaction_id la soxla. Delloo JSON bu leer ngir etat bii. decision_kind yi ñu may mooy: provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Jëfandikoo provide_expected_slot su message bi amee transaction ID. Jëfandikoo wrong_slot_type su amee customer ID walla vault ID. Jëfandikoo invalid_expected_slot su mel ne user bi dafay joxe transaction ID waaye format bi baaxul.",
+    "extract.collect_vault_id_system": "Yow nga nekk ci benn workflow coffre d epargne bu doy te leegi vault_id la soxla. Delloo JSON bu leer ngir etat bii. decision_kind yi ñu may mooy: provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Jëfandikoo provide_expected_slot su message bi amee vault ID. Jëfandikoo wrong_slot_type su amee customer ID walla transaction ID. Jëfandikoo invalid_expected_slot su mel ne user bi dafay joxe vault ID waaye format bi baaxul.",
+    "extract.completed_follow_up_system": "Yow ngay doxal turn bi gannaaw workflow bi jeex ba noppi. Delloo JSON bu leer ngir etat bii. decision_kind yi ñu may mooy: menu_request, help_follow_up, start_task, general_info, unknown. Jëfandikoo menu_request bu user bi laaj lu mu mana def ci kaw rekk. Jëfandikoo start_task su user bi tambali clearly benn task bu bees bu ñu man a doxal."
+  },
+  "signals": {
+    "greetings": [
+      "salaam",
+      "salam",
+      "asalaam"
+    ],
+    "general_info": [
+      "naka",
+      "lan",
+      "ana",
+      "man naa",
+      "refund dafay"
+    ],
+    "pin_recovery": [
+      "pin",
+      "fatte sama pin",
+      "pin ma fatte"
+    ],
+    "refund": [
+      "remboursement",
+      "refund"
+    ],
+    "savings_vault": [
+      "coffre",
+      "epargne",
+      "ubbi",
+      "vault"
+    ],
+    "help_follow_up": [
+      "lu tax",
+      "lan laa wara def",
+      "lan ci topp",
+      "topp",
+      "ndimbal",
+      "expliquema"
+    ],
+    "menu_requests": [
+      "lu ma mana def",
+      "lan nga mana def",
+      "wone ma help",
+      "wone ma menu",
+      "menu",
+      "options"
+    ],
+    "new_topic_requests": [
+      "baneen mbir",
+      "leneen",
+      "benneneen laaj",
+      "tàmbaliwaat",
+      "reset"
+    ],
+    "task_signals": [
+      "pin",
+      "refund",
+      "transaction",
+      "coffre",
+      "ubbi",
+      "vault",
+      "laaj"
+    ]
+  },
+  "examples": {
+    "greeting": "Salaam",
+    "pin_recovery": "Dama fatte sama PIN",
+    "refund": "Damaa bëgg remboursement bu TXN2001",
+    "savings_vault": "Ubbi coffre VAULT3001",
+    "general_info": "Refund dafay jel fan yu bari ?"
+  }
+}

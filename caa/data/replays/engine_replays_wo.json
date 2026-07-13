@@ -1,0 +1,135 @@
+{
+  "dataset_name": "caa_engine_replays_wo",
+  "version": "1",
+  "description": "Deterministic Wolof replay fixtures for the locale-aware v2 engine.",
+  "scenarios": [
+    {
+      "id": "pin_recovery_happy_path_wo",
+      "source": "localized_replay_seed_wo",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Dama fatte sama PIN"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        }
+      ],
+      "expectations": {
+        "v2_wo": {
+          "statuses": [
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.pin_recovery",
+            "success.pin_reset_started"
+          ]
+        }
+      }
+    },
+    {
+      "id": "completed_pin_returns_to_menu_wo",
+      "source": "localized_replay_seed_wo",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Dama fatte sama PIN"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        },
+        {
+          "role": "user",
+          "text": "Lu ma mana def"
+        }
+      ],
+      "expectations": {
+        "v2_wo": {
+          "statuses": [
+            "in_progress",
+            "completed",
+            "in_progress"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.pin_recovery",
+            "success.pin_reset_started",
+            "menu.top_level"
+          ]
+        }
+      }
+    },
+    {
+      "id": "refund_garbled_transaction_id_wo",
+      "source": "localized_replay_seed_wo",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Damaa bëgg remboursement"
+        },
+        {
+          "role": "user",
+          "text": "TXN2001TXN2001TXN2001TXN2001"
+        }
+      ],
+      "expectations": {
+        "v2_wo": {
+          "statuses": [
+            "in_progress",
+            "in_progress"
+          ],
+          "response_keys": [
+            "prompt.collect_transaction_id.refund",
+            "confirm.suspicious_identifier"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vault_confirmation_after_interruption_wo",
+      "source": "localized_replay_seed_wo",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Ubbi sama coffre s'il te plait"
+        },
+        {
+          "role": "user",
+          "text": "VAULT3001"
+        },
+        {
+          "role": "user",
+          "text": "Damaa bëgg remboursement bu TXN2001"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        },
+        {
+          "role": "user",
+          "text": "waaw"
+        }
+      ],
+      "expectations": {
+        "v2_wo": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "in_progress",
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.savings_vault",
+            "error.wrong_slot_type.customer_id",
+            "error.wrong_slot_type.customer_id",
+            "confirm.interrupted_frame_fill",
+            "success.vault_unlocked"
+          ]
+        }
+      }
+    }
+  ]
+}

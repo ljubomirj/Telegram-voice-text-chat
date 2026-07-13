@@ -1,0 +1,77 @@
+{
+  "dataset_name": "caa_exported_replays_en",
+  "version": "1",
+  "description": "Transcript-driven replay fixtures exported from live caa.events.jsonl chats.",
+  "scenarios": [
+    {
+      "id": "telegram_refund_happy_path_en",
+      "source": "events_export:caa.events.jsonl:redacted-chat:49-51",
+      "turns": [
+        {
+          "role": "user",
+          "text": "HEllo"
+        },
+        {
+          "role": "user",
+          "text": "I want a refund"
+        },
+        {
+          "role": "user",
+          "text": "TXN2001"
+        }
+      ],
+      "expectations": {
+        "v2_en": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "menu.top_level",
+            "prompt.collect_transaction_id.refund",
+            "success.refund_submitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "telegram_pin_recovery_with_repair_en",
+      "source": "events_export:caa.events.jsonl:redacted-chat:8-11",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Hello"
+        },
+        {
+          "role": "user",
+          "text": "I forgot my pin"
+        },
+        {
+          "role": "user",
+          "text": "CUST101"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        }
+      ],
+      "expectations": {
+        "v2_en": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "refused",
+            "completed"
+          ],
+          "response_keys": [
+            "menu.top_level",
+            "prompt.collect_customer_id.pin_recovery",
+            "error.customer_not_found",
+            "success.pin_reset_started"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "dataset_name": "caa_seed_support_conversations",
+  "version": "v0.1",
+  "license": "self-authored-internal-examples",
+  "description": "Small hand-authored generic support conversations used to bootstrap prompts, transcript replay, and early evaluation without external licensing risk.",
+  "examples": [
+    {
+      "id": "greeting_menu_001",
+      "intent": "greeting",
+      "modality": "text",
+      "tags": ["entrypoint", "menu"],
+      "turns": [
+        {"role": "user", "text": "Hello"},
+        {"role": "assistant", "text": "Hello. I can help with PIN recovery, refunds, savings vault unlocks, and general questions."}
+      ],
+      "expected_outcome": "show_supported_topics"
+    },
+    {
+      "id": "pin_happy_001",
+      "intent": "pin_recovery",
+      "modality": "text",
+      "tags": ["happy_path"],
+      "turns": [
+        {"role": "user", "text": "I forgot my PIN"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can start PIN recovery."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "This prototype uses a mock backend. PIN reset started for customer CUST1001. In a real system, the next step would be a real PIN reset flow."}
+      ],
+      "expected_outcome": "pin_reset_started"
+    },
+    {
+      "id": "pin_repair_001",
+      "intent": "pin_recovery",
+      "modality": "text",
+      "tags": ["repair", "invalid_id"],
+      "turns": [
+        {"role": "user", "text": "I forgot my pin"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can start PIN recovery."},
+        {"role": "user", "text": "CUST101"},
+        {"role": "assistant", "text": "I did not find customer CUST101. I'm sorry. Please check whether the customer ID is correct."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "This prototype uses a mock backend. PIN reset started for customer CUST1001. In a real system, the next step would be a real PIN reset flow."}
+      ],
+      "expected_outcome": "pin_reset_started_after_repair"
+    },
+    {
+      "id": "refund_happy_001",
+      "intent": "refund",
+      "modality": "text",
+      "tags": ["happy_path"],
+      "turns": [
+        {"role": "user", "text": "I need a refund for TXN2001"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can verify the refund request."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "This prototype uses a mock backend. Refund request submitted for transaction TXN2001."}
+      ],
+      "expected_outcome": "refund_submitted"
+    },
+    {
+      "id": "refund_refusal_001",
+      "intent": "refund",
+      "modality": "text",
+      "tags": ["refusal", "policy"],
+      "turns": [
+        {"role": "user", "text": "Refund TXN2002"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can verify the refund request."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "I cannot submit a refund for transaction TXN2002 in this prototype because the transaction is not eligible under the current policy."}
+      ],
+      "expected_outcome": "refund_refused"
+    },
+    {
+      "id": "refund_repair_001",
+      "intent": "refund",
+      "modality": "text",
+      "tags": ["repair", "missing_transaction_id"],
+      "turns": [
+        {"role": "user", "text": "I need a refund"},
+        {"role": "assistant", "text": "Please provide the transaction ID so I can check the refund request."},
+        {"role": "user", "text": "TXN2001"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can verify the refund request."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "This prototype uses a mock backend. Refund request submitted for transaction TXN2001."}
+      ],
+      "expected_outcome": "refund_submitted_after_repair"
+    },
+    {
+      "id": "vault_happy_001",
+      "intent": "savings_vault",
+      "modality": "text",
+      "tags": ["happy_path"],
+      "turns": [
+        {"role": "user", "text": "Unlock vault VAULT3001"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can verify the vault unlock request."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "This prototype uses a mock backend. Savings vault VAULT3001 has been unlocked."}
+      ],
+      "expected_outcome": "vault_unlocked"
+    },
+    {
+      "id": "vault_refusal_001",
+      "intent": "savings_vault",
+      "modality": "text",
+      "tags": ["refusal", "ownership"],
+      "turns": [
+        {"role": "user", "text": "Unlock vault VAULT3002"},
+        {"role": "assistant", "text": "Please provide your customer ID so I can verify the vault unlock request."},
+        {"role": "user", "text": "CUST1001"},
+        {"role": "assistant", "text": "I cannot unlock vault VAULT3002 in this prototype because the request failed the current policy checks."}
+      ],
+      "expected_outcome": "vault_unlock_refused"
+    },
+    {
+      "id": "general_info_001",
+      "intent": "general_info",
+      "modality": "text",
+      "tags": ["faq"],
+      "turns": [
+        {"role": "user", "text": "How long does a refund take?"},
+        {"role": "assistant", "text": "Refunds usually take 5 to 10 business days in this prototype FAQ."}
+      ],
+      "expected_outcome": "faq_answered"
+    },
+    {
+      "id": "general_info_002",
+      "intent": "general_info",
+      "modality": "text",
+      "tags": ["faq"],
+      "turns": [
+        {"role": "user", "text": "How do I reset my pin?"},
+        {"role": "assistant", "text": "You can start PIN recovery by telling me you forgot your PIN and then giving me your customer ID."}
+      ],
+      "expected_outcome": "faq_answered"
+    },
+    {
+      "id": "voice_like_repair_001",
+      "intent": "pin_recovery",
+      "modality": "voice_transcript",
+      "tags": ["voice", "asr_noise", "repair"],
+      "turns": [
+        {"role": "user", "text": "hi i forgot my spin"},
+        {"role": "assistant", "text": "If you mean your PIN, I can help with that. Please provide your customer ID so I can start PIN recovery."},
+        {"role": "user", "text": "cust one zero zero one"},
+        {"role": "assistant", "text": "I think you mean customer CUST1001. This prototype uses a mock backend. PIN reset started for customer CUST1001. In a real system, the next step would be a real PIN reset flow."}
+      ],
+      "expected_outcome": "pin_reset_started_after_asr_repair"
+    },
+    {
+      "id": "escalation_001",
+      "intent": "unknown",
+      "modality": "text",
+      "tags": ["escalation", "unsupported"],
+      "turns": [
+        {"role": "user", "text": "Can you close my account and export all my statements?"},
+        {"role": "assistant", "text": "I cannot handle that automatically in this prototype. I would hand this conversation to a human support agent."}
+      ],
+      "expected_outcome": "escalated"
+    }
+  ]
+}

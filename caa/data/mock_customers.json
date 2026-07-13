@@ -1,0 +1,14 @@
+[
+  {
+    "customer_id": "CUST1001",
+    "name": "Awa Ndiaye",
+    "market": "Senegal",
+    "pin_locked": false
+  },
+  {
+    "customer_id": "CUST1002",
+    "name": "Kouame Yao",
+    "market": "Cote d'Ivoire",
+    "pin_locked": true
+  }
+]

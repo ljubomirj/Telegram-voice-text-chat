@@ -1,0 +1,135 @@
+{
+  "dataset_name": "caa_engine_replays_fr",
+  "version": "1",
+  "description": "Deterministic French replay fixtures for the locale-aware v2 engine.",
+  "scenarios": [
+    {
+      "id": "pin_recovery_happy_path_fr",
+      "source": "localized_replay_seed_fr",
+      "turns": [
+        {
+          "role": "user",
+          "text": "J'ai oublie mon code PIN"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        }
+      ],
+      "expectations": {
+        "v2_fr": {
+          "statuses": [
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.pin_recovery",
+            "success.pin_reset_started"
+          ]
+        }
+      }
+    },
+    {
+      "id": "completed_pin_returns_to_menu_fr",
+      "source": "localized_replay_seed_fr",
+      "turns": [
+        {
+          "role": "user",
+          "text": "J'ai oublie mon code PIN"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        },
+        {
+          "role": "user",
+          "text": "Que puis-je faire"
+        }
+      ],
+      "expectations": {
+        "v2_fr": {
+          "statuses": [
+            "in_progress",
+            "completed",
+            "in_progress"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.pin_recovery",
+            "success.pin_reset_started",
+            "menu.top_level"
+          ]
+        }
+      }
+    },
+    {
+      "id": "refund_garbled_transaction_id_fr",
+      "source": "localized_replay_seed_fr",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Je veux un remboursement"
+        },
+        {
+          "role": "user",
+          "text": "TXN2001TXN2001TXN2001TXN2001"
+        }
+      ],
+      "expectations": {
+        "v2_fr": {
+          "statuses": [
+            "in_progress",
+            "in_progress"
+          ],
+          "response_keys": [
+            "prompt.collect_transaction_id.refund",
+            "confirm.suspicious_identifier"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vault_confirmation_after_interruption_fr",
+      "source": "localized_replay_seed_fr",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Debloque mon coffre s'il te plait"
+        },
+        {
+          "role": "user",
+          "text": "VAULT3001"
+        },
+        {
+          "role": "user",
+          "text": "Je veux un remboursement pour TXN2001"
+        },
+        {
+          "role": "user",
+          "text": "CUST1001"
+        },
+        {
+          "role": "user",
+          "text": "oui"
+        }
+      ],
+      "expectations": {
+        "v2_fr": {
+          "statuses": [
+            "in_progress",
+            "in_progress",
+            "in_progress",
+            "in_progress",
+            "completed"
+          ],
+          "response_keys": [
+            "prompt.collect_customer_id.savings_vault",
+            "error.wrong_slot_type.customer_id",
+            "error.wrong_slot_type.customer_id",
+            "confirm.interrupted_frame_fill",
+            "success.vault_unlocked"
+          ]
+        }
+      }
+    }
+  ]
+}

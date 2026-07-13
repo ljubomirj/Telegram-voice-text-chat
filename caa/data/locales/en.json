@@ -1,0 +1,128 @@
+{
+  "locale": "en",
+  "messages": {
+    "menu.top_level": "Hello. I can help with:\n- PIN recovery: \"I forgot my PIN\"\n- Refunds: \"I need a refund for TXN2001\"\n- Savings vault unlock: \"Unlock vault VAULT3001\"\n- General questions: \"How long does a refund take?\"",
+    "error.request_refused": "I cannot help with requests that bypass verification or access someone else's account.",
+    "error.unknown_request_escalated": "I could not confidently classify that request. This prototype would hand the conversation to a human support agent.",
+    "prompt.collect_customer_id.pin_recovery": "Please provide your customer ID so I can start PIN recovery.",
+    "prompt.collect_customer_id.savings_vault": "Please provide your customer ID to manage the savings vault.",
+    "prompt.collect_transaction_id.refund": "Please share the transaction ID for the refund request.",
+    "prompt.collect_vault_id.savings_vault": "Please provide the savings vault ID you want to unlock.",
+    "prompt.collect_question.general_info": "Please ask your question and I will try to help.",
+    "voice.transcript_echo": "Transcript ({language_code}): {transcript_text}",
+    "voice.transcription_unavailable": "I received your voice note, but speech transcription is not configured for this bot yet.",
+    "voice.transcription_failed": "I received your voice note, but transcription failed. Please try again or send the same request as text.",
+    "voice.tts_failed": "I generated the text reply, but voice playback is unavailable right now.",
+    "error.customer_not_found": "I did not find customer {customer_id}. I'm sorry. Please check whether the customer ID is correct.",
+    "error.customer_verification_blocked": "I found the customer, but PIN recovery is temporarily blocked in this case. This prototype would hand the case to support.",
+    "error.transaction_not_found": "I did not find transaction {transaction_id}. I'm sorry. Please check whether the transaction ID is correct.",
+    "error.transaction_not_eligible": "I found the transaction, but it is not eligible for refund.",
+    "error.vault_not_found": "I did not find savings vault {vault_id} for customer {customer_id}. I'm sorry. Please check whether the IDs are correct.",
+    "error.vault_already_unlocked": "I found savings vault {vault_id}, and it is already unlocked.",
+    "error.vault_unlock_blocked": "I found savings vault {vault_id}, but I cannot unlock it automatically.",
+    "error.invalid_customer_id": "I saw {input_text}. That does not look like a valid customer ID. I currently need a customer ID such as CUST1001.",
+    "error.invalid_transaction_id": "I saw {input_text}. That does not look like a valid transaction ID. I currently need a transaction ID such as TXN2001.",
+    "error.invalid_vault_id": "I saw {input_text}. That does not look like a valid vault ID. I currently need a vault ID such as VAULT3001.",
+    "error.wrong_slot_type.customer_id": "I saw {input_text}. That looks like a transaction or vault identifier, not a customer ID. I currently need a customer ID such as CUST1001.",
+    "error.wrong_slot_type.transaction_id": "I saw {input_text}. That looks like a customer or vault identifier, not a transaction ID. I currently need a transaction ID such as TXN2001.",
+    "error.wrong_slot_type.vault_id": "I saw {input_text}. That looks like a customer or transaction identifier, not a vault ID. I currently need a vault ID such as VAULT3001.",
+    "confirm.suspicious_identifier": "I think you may mean {label} {value}, but I am not confident because the text looks garbled. Please send just the exact {label}.",
+    "confirm.interrupted_frame_fill": "I have enough information to continue, but another request type interrupted how this frame was filled. Please confirm this {intent_label} request: {frame_summary}. Reply yes to continue.",
+    "success.pin_reset_started": "This prototype uses a mock backend. PIN reset started for customer {customer_id}. In a real system, the next step would be a real PIN reset flow.",
+    "success.refund_submitted": "This prototype uses a mock backend. Refund request submitted for transaction {transaction_id}. In a real system, this would create a real refund request.",
+    "success.vault_unlocked": "This prototype uses a mock backend. Savings vault {vault_id} unlocked for customer {customer_id}. In a real system, this would update the real savings vault state.",
+    "faq.refund_timing": "Refund timing: refunds usually take 5 to 10 business days in this prototype FAQ.",
+    "follow_up.pin_completed": "This is a prototype using a mock backend. I cannot reset a real PIN here. In a real system, the next step would be to complete the verified PIN reset flow for your account.",
+    "follow_up.generic_context": "This is a prototype. I am keeping the current support task in context, but I do not yet have a richer follow-up explanation flow for this question.",
+    "label.customer_id": "customer ID",
+    "label.transaction_id": "transaction ID",
+    "label.vault_id": "vault ID",
+    "label.intent.pin_recovery": "PIN recovery",
+    "label.intent.refund": "refund",
+    "label.intent.savings_vault": "savings vault unlock",
+    "label.intent.general_info": "general question"
+  },
+  "prompts": {
+    "extract_decision_system": "You classify the latest support turn inside a short ongoing customer support conversation. Use the provided conversation history and workflow state. Prefer the concrete support task over greeting when the latest user message asks for an action. If the latest user message continues an existing task, keep that task intent even if the user only provides an ID or a short fragment. If the user asks for a supported action but omits an ID, choose the task intent and leave the missing ID fields null. Return strict JSON with keys: intent, confidence, customer_id, transaction_id, vault_id, free_text_question, rationale. Intent must be one of: greeting, pin_recovery, refund, savings_vault, general_info, unknown.",
+    "extract.start_system": "You classify the latest support turn when the conversation is at the start, after a reset, or in a general routing state. Return strict JSON for this state. Allowed decision_kind values are: greeting, start_task, menu_request, help_follow_up, general_info, unknown. Use start_task for actionable support requests. Use general_info for informational questions. Fill IDs only when they are explicitly present.",
+    "extract.collect_customer_id_system": "You are inside an active support workflow that currently needs a customer_id. Return strict JSON for this state. Allowed decision_kind values are: provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Use provide_expected_slot only when the latest message contains a customer ID. Use wrong_slot_type when it contains a transaction ID or vault ID instead. Use invalid_expected_slot when the user appears to be trying to give a customer ID but the format is malformed.",
+    "extract.collect_transaction_id_system": "You are inside an active refund workflow that currently needs a transaction_id. Return strict JSON for this state. Allowed decision_kind values are: provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Use provide_expected_slot only when the latest message contains a transaction ID. Use wrong_slot_type when it contains a customer ID or vault ID instead. Use invalid_expected_slot when the user appears to be trying to give a transaction ID but the format is malformed.",
+    "extract.collect_vault_id_system": "You are inside an active savings vault workflow that currently needs a vault_id. Return strict JSON for this state. Allowed decision_kind values are: provide_expected_slot, wrong_slot_type, invalid_expected_slot, menu_request, help_follow_up, general_info, unknown. Use provide_expected_slot only when the latest message contains a vault ID. Use wrong_slot_type when it contains a customer ID or transaction ID instead. Use invalid_expected_slot when the user appears to be trying to give a vault ID but the format is malformed.",
+    "extract.completed_follow_up_system": "You are handling the latest support turn after a workflow already completed. Return strict JSON for this state. Allowed decision_kind values are: menu_request, help_follow_up, start_task, general_info, unknown. Use menu_request for top-level capability questions such as what else can I do. Use start_task only when the user clearly starts a new supported task."
+  },
+  "signals": {
+    "greetings": [
+      "hello",
+      "hi",
+      "hey",
+      "good morning",
+      "good afternoon",
+      "good evening"
+    ],
+    "general_info": [
+      "how",
+      "what",
+      "where",
+      "can i"
+    ],
+    "pin_recovery": [
+      "pin",
+      "forgot my pin",
+      "forgotten pin"
+    ],
+    "refund": [
+      "refund",
+      "chargeback",
+      "reimbursement"
+    ],
+    "savings_vault": [
+      "vault",
+      "savings",
+      "unlock"
+    ],
+    "help_follow_up": [
+      "why",
+      "what do i need",
+      "what next",
+      "next",
+      "help",
+      "explain"
+    ],
+    "menu_requests": [
+      "what else can i do",
+      "what can i do",
+      "what can you do",
+      "show help",
+      "show menu",
+      "menu",
+      "options"
+    ],
+    "new_topic_requests": [
+      "another thing",
+      "something else",
+      "different issue",
+      "different thing",
+      "new question",
+      "new issue",
+      "start over",
+      "reset"
+    ],
+    "task_signals": [
+      "pin",
+      "refund",
+      "transaction",
+      "vault",
+      "unlock",
+      "savings",
+      "question",
+      "help with"
+    ]
+  },
+  "examples": {
+    "greeting": "Hello",
+    "pin_recovery": "I forgot my PIN",
+    "refund": "I need a refund for TXN2001",
+    "savings_vault": "Unlock vault VAULT3001",
+    "general_info": "How long does a refund take?"
+  }
+}
